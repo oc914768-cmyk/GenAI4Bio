@@ -23,7 +23,15 @@
 
 真实跨站实验中，Flow 的 MSE 从 0.008779 变为 0.008799，stDiff 从 0.008564 变为 0.008603。只有第 2 折选到了非零平移。受控实验中，B 到 E 的观测分布差异 MMD² 均从 0.148856 降到 0.004895，但 E 组补全误差上升。仅靠观测列分布更接近，无法保证隐藏列补得更准。A、F 组只保留了“约 0”的描述，CSV 用 near_zero 标出，精确值留空。
 
-- 当次记录显示 60 个训练折均通过验证，产生 370 条逐折配对记录。Colab 没有保存单元输出，最终六张原始 CSV 和完整权重未找回。reported/ 下两张表是从汇报记录整理的摘要，不能用于重新计算全部统计量。
+### 两次运行的存档范围
+
+| 运行日期（北京时间） | 设备 | 现有证据 |
+|---|---|---|
+| 12 月 29 日 | CPU | 备份最后更新于 12:26，核验了 8 个训练折的权重。 |
+| 12 月 30 日 | Tesla T4 | 独立从头训练，未复用 CPU 权重。运行记录显示 60 个训练折均通过验证，产生 370 条逐折配对记录。六张原始 CSV 和这次运行的权重均未找回。 |
+
+本页的 MSE 变化及观测分布差异来自 12 月 30 日的 T4 运行。该次运行未挂载 Drive，Colab 笔记本启用了不保存输出的设置，结果归档下载超时。reported/ 下两张表由当时的汇报记录整理，无法据此重算全部统计量。
+
 - [可核验的中间结果](archive/checkpoint_validation.csv)来自 CPU 备份，包括 Experiment B 的 Flow 源模型 5 折和目标种子 1212 的前 3 折。它们是训练验证指标，不能用来代替校准前后的配对评估。备份含训练历史、权重、验证文件和受控实验的划分。
 - 归档时只做文件完整性与准备流程检查。再次训练产生的结果应与上述历史摘要分开保存。
 
@@ -32,7 +40,7 @@
 数据为 Chen, S. (2017), [Beijing Multi-Site Air Quality](https://doi.org/10.24432/C5RK5G)，UCI Machine Learning Repository，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。原始数据见 [uci501.zip](inputs/uci501.zip)。保留 420,768 条记录中的 382,168 条完整记录，按站点拆分，风向转换为正弦和余弦，其他指标使用固定平移和缩放。详见[站点统计](protocol/site_counts.csv)和[预处理](code/preprocessing.py)。
 
 - [原始运行包](inputs/AQ_9ece6d2.zip)含 aq/source.h5ad（255,729 行）、aq/target.h5ad（126,439 行）、当时的脚本和 [9ece6d2](https://github.com/leafheavy/GenAI4Bio/commit/9ece6d2aee367a32a4763605ee999fc83a54bee6) 代码快照。仓库主项目已同步到 [23edb45](https://github.com/leafheavy/GenAI4Bio/commit/23edb458c8163ef6d09df0ecdc20d82c2ac04d7d)，该提交修复了最佳检查点判断。历史运行通过 code/patch.py 在进程内处理这个问题。复现时使用原始运行包，避免重复修复。
-- [本次配置](protocol/config.json)采用五个特征折，依次遮蔽 PM2.5/PM10、CO/SO₂、NO₂/O₃、TEMP/DEWP/RAIN、PRES/wd_sin/wd_cos/WSPM。源模型种子 1202，目标参考模型按 60/20/20 划分。真实跨站用目标种子 1212、1213、1214，受控实验用 1212。每折共享平移，受控实验扫描 α ∈ {0, 0.25, 0.5, 0.75, 1, 1.25}。
+- [CPU 备份配置](protocol/config.json)中的 device 只描述 12 月 29 日的运行。两次运行均采用五个特征折，依次遮蔽 PM2.5/PM10、CO/SO₂、NO₂/O₃、TEMP/DEWP/RAIN、PRES/wd_sin/wd_cos/WSPM。源模型种子 1202，目标参考模型按 60/20/20 划分。真实跨站用目标种子 1212、1213、1214，受控实验用 1212。每折共享平移，受控实验扫描 α ∈ {0, 0.25, 0.5, 0.75, 1, 1.25}。
 - 每个模型训练 10 轮。每折抽 32 个测试样本，每个样本用 16 条拟合路径和 16 条评价路径，8 个时点或区间，DDPM 600 步或 RK4 150 步。不能将结果解释为目标域全量测试。flow_protocol.json 和 flow_evaluation.json 来自早期数据准备，仅复用数据哈希、列名、分折与训练批量。实际参数见 run_aq.py 和 config.json。
 - [受控划分](protocol/split.json)使用种子 0。协议文件中的 sc 和 spatial 分别对应本任务的源域与目标域。
 
