@@ -1,0 +1,7 @@
+{
+  "gpu": "CPU",
+  "torch": "2.14.1+cpu",
+  "cuda": null,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "experiment": "9ece6d2"
+}
