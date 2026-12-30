@@ -1,0 +1,3 @@
+model,alpha,mse_base,mse_cal,mse_change_pct,nonzero_fold,co_mse_change_pct,so2_mse_change_pct
+source_flow,1,0.008779,0.008799,0.22,2,-0.16,1.44
+stdiff,1,0.008564,0.008603,0.46,2,-0.22,2.46

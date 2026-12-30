@@ -1,0 +1,83 @@
+{
+  "domains": {
+    "source": [
+      "Aotizhongxin",
+      "Changping",
+      "Dingling",
+      "Dongsi",
+      "Guanyuan",
+      "Gucheng",
+      "Huairou",
+      "Nongzhanguan"
+    ],
+    "target": [
+      "Shunyi",
+      "Tiantan",
+      "Wanliu",
+      "Wanshouxigong"
+    ]
+  },
+  "order": [
+    "PM2.5",
+    "PM10",
+    "CO",
+    "TEMP",
+    "NO2",
+    "PRES",
+    "SO2",
+    "DEWP",
+    "RAIN",
+    "wd_sin",
+    "wd_cos",
+    "O3",
+    "WSPM"
+  ],
+  "add": {
+    "TEMP": 50,
+    "PRES": -900,
+    "DEWP": 60,
+    "wd_sin": 1,
+    "wd_cos": 1
+  },
+  "divide": {
+    "PM2.5": 50,
+    "PM10": 80,
+    "CO": 1000,
+    "TEMP": 60,
+    "NO2": 50,
+    "PRES": 100,
+    "SO2": 15,
+    "DEWP": 60,
+    "RAIN": 1,
+    "wd_sin": 1,
+    "wd_cos": 1,
+    "O3": 50,
+    "WSPM": 2
+  },
+  "hidden": [
+    "NO2",
+    "SO2",
+    "O3"
+  ],
+  "direction_order": [
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE",
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW"
+  ],
+  "seed": 0,
+  "n_splits": 5,
+  "fold": 1
+}

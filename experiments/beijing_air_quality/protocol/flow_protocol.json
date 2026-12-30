@@ -1,0 +1,91 @@
+{
+  "folds": {
+    "1": [
+      "PM2.5",
+      "PM10"
+    ],
+    "2": [
+      "CO",
+      "SO2"
+    ],
+    "3": [
+      "NO2",
+      "O3"
+    ],
+    "4": [
+      "TEMP",
+      "DEWP",
+      "RAIN"
+    ],
+    "5": [
+      "PRES",
+      "wd_sin",
+      "wd_cos",
+      "WSPM"
+    ]
+  },
+  "features": [
+    "PM2.5",
+    "PM10",
+    "CO",
+    "TEMP",
+    "NO2",
+    "PRES",
+    "SO2",
+    "DEWP",
+    "RAIN",
+    "wd_sin",
+    "wd_cos",
+    "O3",
+    "WSPM"
+  ],
+  "source": "765fc166b2cf8bc07b8cd7fc99e57efc03dfec77523ee807b35e428dcab21111",
+  "source_n": 255729,
+  "seeds": [
+    1203,
+    1204,
+    1205
+  ],
+  "splits": {
+    "1203": "9a845dee2d2b9e1feba04c6e44236d96af0670b2ba804eef941e6fc62ff99a86",
+    "1204": "e14f85a67f7b9cd0c9143c84658c60e539245635f7b131f12e248eb7681fde7b",
+    "1205": "18741ed3c7c6bb490b20098ea045ba9719d9b1a9aee982528e882976c4955b89"
+  },
+  "train": 204583,
+  "validation": 51146,
+  "model": {
+    "architecture": "gene_attention_row_separable_v1",
+    "flow_mode": "missing-only",
+    "input_size": 13,
+    "condition_size": 13,
+    "hidden_size": 32,
+    "depth": 2,
+    "num_heads": 2,
+    "classes": 6,
+    "mlp_ratio": 2.0,
+    "time_embedding_scale": 1000.0
+  },
+  "epochs": 10,
+  "learning_rate": 0.001,
+  "train_batch": 1024,
+  "validation_batch": 512,
+  "model_seed": 1202,
+  "validation_noise": 11203,
+  "amp": "off",
+  "T4": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "inputs": {
+    "GenAI4Bio_45b7e72.zip": "28d6874f77ea4c5b5ad3fcf429cb323388563e7605071c4f8c3decbf54a8634e",
+    "Beijing_AirQuality_UCI501.zip": "98cda4e5941229e2419f839a9afad34409bd143ff0e93e06c0649c27947df8b6"
+  },
+  "baseline": "identity",
+  "calibration": "station_translation",
+  "fit": "train",
+  "selection": "validation",
+  "bandwidth_seed": 1212,
+  "ode": "RK4",
+  "steps": 5,
+  "draws": 4,
+  "eval_seed": 1202
+}

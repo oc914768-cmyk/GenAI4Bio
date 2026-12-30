@@ -1,0 +1,42 @@
+{
+  "branches": [
+    "identity",
+    "translation"
+  ],
+  "feature_order": [
+    "PM2.5",
+    "PM10",
+    "CO",
+    "TEMP",
+    "NO2",
+    "PRES",
+    "SO2",
+    "DEWP",
+    "RAIN",
+    "wd_sin",
+    "wd_cos",
+    "O3",
+    "WSPM"
+  ],
+  "sites": [
+    "Shunyi",
+    "Tiantan",
+    "Wanliu",
+    "Wanshouxigong"
+  ],
+  "rows": 126439,
+  "target": "6e29bdb7bab1a62aa1bdff4ce8a082460db281aeecda4943fecde8971903b460",
+  "batch": 8192,
+  "noise_shape": [
+    126439,
+    4,
+    13
+  ],
+  "noise_sha": "77f080a5784dd4172acab739e6cc7ec3e12f8d378592192a3537a0478889a2ef",
+  "noise_seed": 1202,
+  "draws": 4,
+  "steps": 5,
+  "method": "rk4",
+  "calibration": "b1d7abbf9a8cac4517c945f2b63fc0c751beda893295b0c5387f8e2173f47ae3",
+  "training": "e47a8520670fb25abab02d6a7699f4571156adc4f5f7711ab9a15d54816e914f"
+}

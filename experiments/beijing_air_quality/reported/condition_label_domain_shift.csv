@@ -1,0 +1,7 @@
+case,alpha,condition_shift,label_shift,flow_mse_change_pct,stdiff_mse_change_pct,near_zero,mmd2_base,mmd2_cal
+A,1,0,0,,,true,,
+B,1,0.2,0.2,-73.73,-70.21,false,0.148856,0.004895
+C,1,0.2,0.1,-58.92,-55.03,false,0.148856,0.004895
+D,1,0.2,0,-29.65,-27.72,false,0.148856,0.004895
+E,1,0.2,-0.2,17.95,11.32,false,0.148856,0.004895
+F,1,0,0.2,,,true,,

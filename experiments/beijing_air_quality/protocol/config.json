@@ -1,0 +1,47 @@
+{
+  "mode": "sampled",
+  "device": "cpu",
+  "epochs": 10,
+  "ode": 150,
+  "steps": 600,
+  "draws": 16,
+  "max_spots": 32,
+  "validation_rows": 512,
+  "max_fit_rows": 1024,
+  "experiment_B_seeds": [
+    1212,
+    1213,
+    1214
+  ],
+  "controlled_seeds": [
+    1212
+  ],
+  "folds": {
+    "1": [
+      "PM2.5",
+      "PM10"
+    ],
+    "2": [
+      "CO",
+      "SO2"
+    ],
+    "3": [
+      "NO2",
+      "O3"
+    ],
+    "4": [
+      "TEMP",
+      "DEWP",
+      "RAIN"
+    ],
+    "5": [
+      "PRES",
+      "wd_sin",
+      "wd_cos",
+      "WSPM"
+    ]
+  },
+  "split_seed": 0,
+  "model_seed": 1202,
+  "commit": "9ece6d2aee367a32a4763605ee999fc83a54bee6"
+}

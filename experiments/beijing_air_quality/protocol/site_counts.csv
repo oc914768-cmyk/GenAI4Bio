@@ -1,0 +1,13 @@
+domain,station,raw,complete,excluded
+source,Aotizhongxin,35064,31815,3249
+source,Changping,35064,32681,2383
+source,Dingling,35064,31306,3758
+source,Dongsi,35064,30338,4726
+source,Guanyuan,35064,32263,2801
+source,Gucheng,35064,32504,2560
+source,Huairou,35064,31708,3356
+source,Nongzhanguan,35064,33114,1950
+target,Shunyi,35064,30194,4870
+target,Tiantan,35064,32843,2221
+target,Wanliu,35064,30634,4430
+target,Wanshouxigong,35064,32768,2296
